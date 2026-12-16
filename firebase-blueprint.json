@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private user account profile and wellbeing settings owned strictly by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name shown in profile." },
+        "email": { "type": "string", "description": "Private email address (PII, owner-only)." },
+        "avatarUrl": { "type": "string", "description": "Optional Google profile photo URL." },
+        "dailyTargetMinutes": { "type": "integer", "description": "Daily tracked app usage limit in minutes." },
+        "currentStreakDays": { "type": "integer", "description": "Current mindful scrolling streak." },
+        "totalXp": { "type": "integer", "description": "Total brain evolution XP." },
+        "socialSharingEnabled": { "type": "boolean", "description": "Whether the user opted into friend leaderboard sharing." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "dailyTargetMinutes", "currentStreakDays", "totalXp", "socialSharingEnabled", "createdAt", "updatedAt"]
+    },
+    "DailyStatsRecord": {
+      "title": "DailyStatsRecord",
+      "description": "Synchronized daily wellbeing summary owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "ISO date YYYY-MM-DD." },
+        "totalTrackedMinutes": { "type": "integer" },
+        "manualReelCount": { "type": "integer" },
+        "estimatedScrollingActivity": { "type": "integer" },
+        "focusMinutesCompleted": { "type": "integer" },
+        "brainStageLevel": { "type": "integer" },
+        "wellbeingScore": { "type": "integer" },
+        "goalCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "totalTrackedMinutes", "manualReelCount", "estimatedScrollingActivity", "focusMinutesCompleted", "brainStageLevel", "wellbeingScore", "goalCompleted", "createdAt", "updatedAt"]
+    },
+    "SocialProfile": {
+      "title": "SocialProfile",
+      "description": "Opt-in non-PII wellbeing summary for leaderboards and achievement sharing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "currentStreakDays": { "type": "integer" },
+        "todayTrackedMinutes": { "type": "integer" },
+        "wellbeingScore": { "type": "integer" },
+        "brainStageLevel": { "type": "integer" },
+        "sharingEnabled": { "type": "boolean" },
+        "unlockedAchievementCount": { "type": "integer" },
+        "latestSharedBadge": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "currentStreakDays", "todayTrackedMinutes", "wellbeingScore", "brainStageLevel", "sharingEnabled", "unlockedAchievementCount", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request or accepted friendship between two users.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "fromName": { "type": "string" },
+        "toUid": { "type": "string" },
+        "toName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "fromName", "toUid", "toName", "participantUids", "status", "createdAt", "updatedAt"]
+    },
+    "WeeklyChallenge": {
+      "title": "WeeklyChallenge",
+      "description": "Weekly wellbeing challenge shared among participating users.",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "targetMaxMinutesPerDay": { "type": "integer" },
+        "targetFocusMinutes": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorUid", "title", "description", "targetMaxMinutesPerDay", "targetFocusMinutes", "memberUids", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only private user profile and PII."
+    },
+    "/users/{userId}/daily_stats/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyStatsRecord" },
+      "description": "Owner-only daily wellbeing statistics history."
+    },
+    "/social_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/SocialProfile" },
+      "description": "Opt-in social leaderboard summary without PII."
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Participant-scoped friend requests and friendships."
+    },
+    "/weekly_challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/WeeklyChallenge" },
+      "description": "Member-scoped weekly wellbeing challenges."
+    }
+  }
+}

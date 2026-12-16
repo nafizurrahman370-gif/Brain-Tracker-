@@ -1,0 +1,6 @@
+{
+  "name": "BrainTrack",
+  "description": "Digital wellbeing and reel tracking companion with brain evolution, focus sessions, analytics, and social challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
